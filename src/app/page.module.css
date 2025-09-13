@@ -1,0 +1,321 @@
+/* page.module.css - simple, strict CSS (white background as requested) */
+
+:root {
+  --bg: #ffffff;
+  --muted: #6b6b6b;
+  --line: #e6e6e6;
+  --accent: #111111;
+  --btn-bg: #111111;
+  --btn-text: #ffffff;
+  --radius: 6px;
+}
+
+.container {
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--accent);
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Center all children horizontally */
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between; /* Center navbar content */
+  align-items: center;
+  padding: 18px 32px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  width: 100%;
+  max-width: 1400px; /* Optional: match content width */
+  margin: 0 auto;
+  gap: 2rem; /* Add spacing between logo and auth */
+  position: relative;
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Auth buttons container */
+.auth {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: static;      /* Add this */
+  right: unset;             /* Add this: matches navbar padding */
+  top: unset;                /* Add this */
+  transform: none;
+}
+
+/* Login (outline) */
+.button {
+    margin-right: 12px;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 999px; /* Makes it a pill/ellipse shape */
+}
+
+/* Signup (filled dark) */
+.buttonPrimary {
+    padding: 6px 10px;
+    border: none;
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 999px; /* Makes it a pill/ellipse shape */
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 8px;
+  padding: 25px 60px;
+  border-bottom: 2px solid var(--line);
+  background: var(--bg);
+  justify-content: center; /* Center tabs */
+  width: 100%;
+  max-width: 2100px; /* Optional: match content width */
+  margin: 0 auto;
+}
+
+.tab {
+  background: #fff;  
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 28px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--muted);
+  padding: 6px 12px;
+  transition: background 0.15s, color 0.15s, border 0.15s;
+  font-weight: 700;
+
+}
+
+.tab:hover {
+  background: #ececec;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.activeTab {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border-color: var(--btn-bg);
+  font-weight: 600;
+}
+
+/* Main content area */
+.content {
+  padding: 40px 50px;
+  width: 100%;
+  max-width: 2100px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Center content horizontally */
+}
+
+/* Text-to-speech container */
+.ttsWrap {
+  max-width: 6800px;
+}
+
+/* Heading */
+.heading {
+  font-size: 16px;
+  margin:0;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Textarea (plain editor) */
+.textarea {
+    width: 100%;
+    min-width: 1150px;    /* Added: increase horizontal space */
+    max-width: 2000px;   /* Added: allow it to grow wider */
+    min-height: 220px;
+    resize: vertical;
+    padding: 10px;
+    font-size: 1.3rem;
+    line-height: 1.4;
+    border: 3.5px solid #cccccc;
+    border-radius: var(--radius);
+    background: #fff;
+    color: var(--accent);
+    box-sizing: border-box;
+    margin-top:-40px;
+}
+
+/* Controls row under textarea */
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0;
+  gap: 12px;
+}
+
+/* Left side select */
+.leftControls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.selectLabel {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Dropdown */
+.select {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--accent);
+  font-size: 14px;
+}
+
+/* Action buttons */
+.rightControls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Play button - subtle */
+.playBtn {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Download button - prominent */
+.downloadBtn {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Empty placeholder for other tabs */
+.emptyPlaceholder {
+  color: var(--muted);
+  padding: 40px 0;
+  font-size: 15px;
+}
+.navLinks {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;         /* or your preferred spacing */
+  flex-wrap: nowrap; /* Prevent wrapping to a new line */
+}
+
+.navLinkBtn {
+  background: none;
+  border: none;
+  color: #000000;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 6px 10px;
+  transition: color 120ms;
+}
+
+.navLinkBtn:hover {
+  color: var(--accent);
+}
+
+.mainHeading {
+  font-size: 3.3rem;
+  font-weight: 200;
+  color: var(--accent);
+  margin: 90px 0 6px 0;
+  text-align: center;
+  letter-spacing: -2px;
+}
+.mainDescription {
+    font-size: 1.2rem; /* Increase this value for larger text, e.g., 2.2rem or 2.5rem */
+    color: #111;
+    font-weight: 300;
+    text-align: center;
+    max-width: 840px;
+    margin: 0 auto 30px auto;
+    line-height: 1.3;
+}
+.ctaButtons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px 0 40px 0;
+}
+.ctaSignUp {
+    padding: 10px 12px;
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    border: none;
+    border-radius: 999px; /* Makes it a pill/ellipse shape */
+    font-size: 0.8rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.ctaSignUp:hover {
+    background: #222;
+}
+
+.ctaContact {
+    padding: 10px 12px;
+    background: #f3f3f3;
+    color: var(--accent);
+    border: 1px solid var(--line);
+    border-radius: 999px; /* Makes it a pill/ellipse shape */
+    font-size: 0.8rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.ctaContact:hover {
+    background: var(--line);
+    color: var(--btn-bg);
+}
+
+/* Footer for Disclaimer */
+.footer {
+  width: 100%;
+  padding: 20px 40px;
+  margin-top: auto; /* Pushes footer to the bottom */
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+
+.disclaimer {
+  font-size: 12px;
+  color: var(--muted);
+  max-width: 800px;
+  margin: 0 auto; /* Center the text block */
+  line-height: 1.5;
+}
